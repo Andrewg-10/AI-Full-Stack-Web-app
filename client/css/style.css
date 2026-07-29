@@ -1,0 +1,331 @@
+/* Color palette and shared values*/
+:root {
+  --bg: #d9f2df;
+  --card-bg: #ffffff;
+  --primary: #000000;
+  --primary-dark: #1a1a1a;
+  --accent: #f2a65a;
+  --text: #2e3532;
+  --text-muted: #6b7570;
+  --border: #e1e6e3;
+  --error: #c0442c;
+  --radius: 12px;
+}
+
+/* Makes padding/border count toward an element's width instead of adding to it */
+* {
+  box-sizing: border-box;
+}
+
+/* Base page styling: font, background, text color */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+a {
+  color: var(--primary);
+}
+
+/* Top navigation bar */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+nav .brand {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--primary-dark);
+  text-decoration: none;
+}
+
+nav .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+nav .nav-links span {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Primary button style (Sign In, Save & Get Feedback, etc.) */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+}
+
+/* Outlined button style (Log Out) */
+.btn.secondary {
+  background: transparent;
+  color: var(--primary-dark);
+  border: 1px solid var(--primary);
+}
+
+.btn.secondary:hover {
+  background: #eaeaea;
+}
+
+/* Greys out a button while a request is in flight (e.g. "Thinking...") */
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Centers and constrains the width of the login/signup page content */
+.page-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 20px;
+}
+
+/* Two-column split: intro text on the left, auth card on the right */
+.auth-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* Stack the intro above the card on narrow/mobile screens */
+@media (max-width: 720px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Centers and constrains the width of the dashboard page content */
+.dashboard-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+/* Reusable white "panel" box used to group sections on both pages */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+h1, h2, h3 {
+  color: var(--text);
+}
+
+/* Intro text in the left column of the landing page */
+.hero {
+  text-align: left;
+}
+
+.hero h1 {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.hero p {
+  color: var(--text);
+}
+
+/* Sign In / Sign Up tab strip on the landing page */
+.tabs {
+  display: flex;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 12px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.tab-btn.active {
+  color: var(--primary-dark);
+  border-bottom-color: var(--primary);
+  font-weight: 600;
+}
+
+/* Login/signup form panels, hidden unless auth.js adds the "active" class */
+.form-panel {
+  display: none;
+}
+
+.form-panel.active {
+  display: block;
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Shared styling for all text/textarea/range inputs across both pages */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea,
+input[type="range"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.form-actions {
+  margin-top: 22px;
+}
+
+/* Red validation/API error text shown under forms */
+.error-msg {
+  color: var(--error);
+  font-size: 0.9rem;
+  margin-top: 10px;
+  min-height: 1.2em;
+}
+
+/* Row holding the mood slider and its live numeric readout */
+.mood-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mood-value {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--primary-dark);
+  min-width: 2ch;
+}
+
+/* Two-column layout for the check-in form and AI feedback cards */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* Stack the two columns on narrow/mobile screens */
+@media (max-width: 720px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Container for the AI's response text (rendered from dashboard.js) */
+.ai-feedback {
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.ai-feedback h3 {
+  margin-top: 16px;
+  margin-bottom: 4px;
+  font-size: 1rem;
+  color: var(--primary-dark);
+}
+
+/* Past-entries list container */
+.entry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* One row in the past-entries list */
+.entry-item {
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.entry-item:last-child {
+  border-bottom: none;
+}
+
+.entry-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Circular badge showing the mood score next to each entry */
+.entry-mood-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: var(--error);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+/* Placeholder text shown when there's no data yet (e.g. no entries) */
+.empty-state {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 24px 0;
+}
+
+/* Text shown while waiting on the AI response */
+.loading {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Keeps the Chart canvas from overflowing */
+canvas {
+  max-width: 100%;
+}

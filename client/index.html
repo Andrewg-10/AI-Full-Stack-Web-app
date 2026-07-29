@@ -1,0 +1,82 @@
+<!--  sign in / sign up screen for the Mindfull app -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mindfull — Mental Wellness Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Top bar with the app logo/name -->
+  <nav>
+    <span class="brand">🌱 Mindfull</span>
+  </nav>
+
+  <div class="page-wrap">
+    <!-- Two-column layout: intro on the left, auth card on the right -->
+    <div class="auth-layout">
+      <!-- Intro text explaining what the app is for -->
+      <div class="hero">
+        <h1>Mindfull</h1>
+        <p> Feeling stressed, overwhelmed, or just having a hard day? Sometimes it's difficult 
+          to sort through your thoughts or know where to start. You're not alone.</p>
+        <p>Sign up today and take a few minutes each day to check in with yourself. Track your mood, 
+          write about your day in a private journal, and receive gentle AI-powered guidance based on 
+          how you're feeling.</p> 
+        <p>Over time, you'll be able to recognize patterns, reflect on your progress, 
+          and build healthier habits. Start your journey toward a calmer, happier tomorrow—one day at a time.</p>
+      </div>
+
+      <!-- Card holding the Sign In / Sign Up tabs and forms -->
+      <div class="card">
+        <!-- Tab buttons that switch between the login and signup below -->
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="login">Sign In</button>
+          <button class="tab-btn" data-tab="signup">Sign Up</button>
+        </div>
+
+        <!-- Login form, visible by default -->
+        <div id="login-panel" class="form-panel active">
+          <form id="login-form">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" required>
+
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" required>
+
+            <div class="form-actions">
+              <button type="submit" class="btn" style="width:100%">Sign In</button>
+            </div>
+            <!-- Error text gets filled in by auth.js if login doesnt work -->
+            <div class="error-msg" id="login-error"></div>
+          </form>
+        </div>
+
+        <!-- Signup form: hidden until the "Sign Up" tab is clicked -->
+        <div id="signup-panel" class="form-panel">
+          <form id="signup-form">
+            <label for="signup-username">Username</label>
+            <input type="text" id="signup-username" required minlength="3">
+
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email" required>
+
+            <label for="signup-password">Password</label>
+            <input type="password" id="signup-password" required minlength="6">
+
+            <div class="form-actions">
+              <button type="submit" class="btn" style="width:100%">Create Account</button>
+            </div>
+            <!-- Error text gets filled in by auth.js if signup doesnt work  -->
+            <div class="error-msg" id="signup-error"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Handles tab switching and the login/signup network requests -->
+  <script src="js/auth.js"></script>
+</body>
+</html>

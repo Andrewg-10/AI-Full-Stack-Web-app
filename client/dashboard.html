@@ -1,0 +1,75 @@
+<!--Main app screen: mood check-in form, AI feedback, mood chart, and entry history -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Mindfull</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- where we make the chart throught library, used to draw the mood over time, in line chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+  <!-- Top bar: logo/home link, greeting, and logout button -->
+  <nav>
+    <a class="brand" href="/journal">🌱 Mindfull</a>
+    <div class="nav-links">
+      <span id="welcome-msg"></span>
+      <button class="btn secondary" id="logout-btn">Log Out</button>
+    </div>
+  </nav>
+
+  <div class="dashboard-wrap">
+    <div class="grid-2">
+      <!-- Left card: form for today's mood check-in -->
+      <div class="card">
+        <h2>How are you today?</h2>
+        <form id="entry-form">
+          <label for="mood">Mood (1 = rough, 10 = great)</label>
+          <div class="mood-row">
+            <!-- Slider updates the number next to it in live thorugh dashboard -->
+            <input type="range" id="mood" min="1" max="10" value="5">
+            <span class="mood-value" id="mood-value">5</span>
+          </div>
+
+          <label for="feeling">How are you feeling today?</label>
+          <textarea id="feeling" required placeholder="e.g. A little anxious but hopeful about the week"></textarea>
+
+          <label for="stress">What's causing your stress?</label>
+          <textarea id="stress" placeholder="e.g. Upcoming exam, work deadline..."></textarea>
+
+          <div class="form-actions">
+            <button type="submit" class="btn" id="submit-btn" style="width:100%">Save & Get Feedback</button>
+          </div>
+          <div class="error-msg" id="entry-error"></div>
+        </form>
+      </div>
+
+      <!-- Right card: shows the AI's response after an entry is submitted -->
+      <div class="card">
+        <h2>Today's AI Check-in</h2>
+        <div id="ai-feedback" class="ai-feedback">
+          <p class="empty-state">Submit a check-in to get encouragement, coping strategies, and an affirmation from your AI wellness assistant.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Line chart plotting mood scores over time, filled in by dashboard -->
+    <div class="card">
+      <h2>Mood History</h2>
+      <canvas id="mood-chart" height="90"></canvas>
+    </div>
+
+    <!-- List of past check-ins, each with a delete button -->
+    <div class="card">
+      <h2>Past Entries</h2>
+      <ul class="entry-list" id="entry-list">
+        <li class="empty-state">No entries yet — your check-ins will show up here.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Loads the entries, renders the chart/list, and wires up form/logout events -->
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "mindful-mood-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A mental wellness tracker with AI-powered daily feedback (Gemini)",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^0.14.0",
+    "bcrypt": "^5.1.1",
+    "connect-mongo": "^5.1.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "mongoose": "^8.4.0"
+  }
+}
